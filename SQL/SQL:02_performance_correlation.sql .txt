@@ -1,0 +1,17 @@
+-- Device performance vs recommendation load time and retention
+
+
+SELECT
+  d.ram_gb,
+  AVG(d.device_age_years)                AS avg_device_age,
+  COUNT(DISTINCT u.user_id)              AS users,
+  AVG(p.avg_rec_load_ms)                 AS avg_rec_load_ms,
+  AVG(p.avg_skip_rate)                   AS avg_skip_rate,
+  AVG(p.avg_session_min)                 AS avg_session_min,
+  AVG(p.d30_retention_pct)               AS d30_retention_pct
+FROM users u
+JOIN devices d       ON u.user_id = d.user_id
+JOIN perf_metrics p  ON u.user_id = p.user_id
+WHERE u.signup_date >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+GROUP BY d.ram_gb
+ORDER BY d.ram_gb;

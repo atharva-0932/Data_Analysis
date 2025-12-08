@@ -1,0 +1,33 @@
+-- Revenue and churn impact by device tier
+
+
+WITH tier_stats AS (
+  SELECT
+    CASE
+      WHEN d.ram_gb >= 6 THEN 'Tier 1'
+      WHEN d.ram_gb >= 4 THEN 'Tier 2'
+      ELSE 'Tier 3'
+    END AS tier,
+    COUNT(DISTINCT u.user_id)                      AS total_users,
+    SUM(CASE WHEN r.d30_retained = 0 THEN 1 ELSE 0 END) AS churned_users,
+    AVG(r.estimated_arpu_annual)                   AS estimated_arpu_annual
+  FROM users u
+  JOIN devices d   ON u.user_id = d.user_id
+  JOIN revenue r   ON u.user_id = r.user_id
+  WHERE u.signup_date >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+  GROUP BY
+    CASE
+      WHEN d.ram_gb >= 6 THEN 'Tier 1'
+      WHEN d.ram_gb >= 4 THEN 'Tier 2'
+      ELSE 'Tier 3'
+    END
+)
+SELECT
+  tier,
+  total_users,
+  churned_users,
+  estimated_arpu_annual,
+  ROUND(total_users * estimated_arpu_annual)          AS total_annual_revenue,
+  ROUND(churned_users * estimated_arpu_annual)        AS lost_annual_revenue
+FROM tier_stats
+ORDER BY tier;
