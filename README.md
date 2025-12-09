@@ -28,7 +28,22 @@ These metrics illustrate that low-end devices (Tier 3) are a major driver of avo
 ---
 
 ## Repository Structure
-
+Data_Analysis/
+├── Data/ 
+│   ├── retention_data.csv 
+│   ├── performance_data.csv
+│   ├── revenue_data.csv
+│   ├── jiosaavn_insights.csv
+│   └── jiosaavn_executive_summary.csv
+│ ├── Python/
+│   └── analysis.ipynb
+│ ├── SQL/
+│   ├── 01_retention_by_device.sql
+│   ├── 02_performance_correlation.sql
+│   └── 03_revenue_impact.sql
+│ ├── Excel/
+│   └── jiosaavn_business_case.xlsx
+│ └── README.md
 
 ---
 
@@ -70,4 +85,20 @@ The CSVs in `Data/` are synthetic outputs consistent with these queries.
 ## How to Run
 
 1. Clone the repo:
+2. git clone https://github.com/atharva-0932/Data_Analysis.git
+3. cd Data_Analysis
+4. 
+2. Open `Python/analysis.ipynb` in Google Colab or Jupyter and run all cells.  
+3. Open `Excel/jiosaavn_business_case.xlsx` to explore the dashboard and key metrics.
+
+---
+
+## Purpose
+
+This project is intended as a Business Insights / Data Analyst style case study:
+
+- Demonstrates SQL for analytics on user/device/revenue tables.  
+- Demonstrates Python for statistical analysis and metric computation.  
+- Demonstrates Excel dashboarding and business storytelling around retention and revenue.
+
 
